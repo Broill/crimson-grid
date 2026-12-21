@@ -128,9 +128,17 @@
 
 /obj/darkpack_car/track/ambulance
 	icon_state = "ambulance"
+	beep_sound = 'modular_darkpack/modules/cars/sounds/ambulance-sirendown3.ogg'
 	access = LOCKACCESS_CLINIC
 	car_storage_type = /datum/storage/car/van
-
+    light_system = OVERLAY_LIGHT
+	light_range = 6
+	light_power = 6
+	var/primary_light_color = "#ff0000"
+	var/secondary_light_color = "#0000ff"
+	var/next_color_primary = FALSE
+	COOLDOWN_DECLARE(last_color_change)
+	
 /obj/darkpack_car/endroncar
 	icon_state = "endron"
 	max_passengers = 4
